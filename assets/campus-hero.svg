@@ -1,0 +1,45 @@
+<svg viewBox="0 0 420 215" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hall Hunter Campus Illustration">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="420" y2="215" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f6d97e"/>
+          <stop offset="100%" stop-color="#c99a1e"/>
+        </linearGradient>
+        <linearGradient id="bldgGrad" x1="0" y1="40" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#223e6b"/>
+          <stop offset="100%" stop-color="#11223d"/>
+        </linearGradient>
+      </defs>
+      <!-- Glow orb -->
+      <circle cx="345" cy="48" r="36" fill="#f5d576" fill-opacity="0.16"/>
+      <circle cx="345" cy="48" r="18" fill="url(#goldGrad)" fill-opacity="0.9"/>
+      <!-- Subtle orbit -->
+      <ellipse cx="210" cy="184" rx="188" ry="18" fill="#091324" fill-opacity="0.55"/>
+      <!-- Left building -->
+      <rect x="44" y="96" width="76" height="86" rx="8" fill="#172d50" stroke="#365787" stroke-width="1.5"/>
+      <rect x="58" y="112" width="16" height="16" rx="3" fill="#f5d576" fill-opacity="0.7"/>
+      <rect x="86" y="112" width="16" height="16" rx="3" fill="#5e87bf" fill-opacity="0.5"/>
+      <rect x="58" y="140" width="16" height="16" rx="3" fill="#5e87bf" fill-opacity="0.5"/>
+      <rect x="86" y="140" width="16" height="16" rx="3" fill="#f5d576" fill-opacity="0.7"/>
+      <!-- Main University Hall -->
+      <polygon points="118,84 210,36 302,84" fill="#1a345c" stroke="url(#goldGrad)" stroke-width="2"/>
+      <rect x="130" y="84" width="160" height="98" rx="6" fill="url(#bldgGrad)" stroke="#3d6196" stroke-width="1.5"/>
+      <!-- Columns -->
+      <rect x="148" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <rect x="180" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <rect x="226" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <rect x="258" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <!-- Main Gate -->
+      <rect x="196" y="128" width="28" height="40" rx="6" fill="url(#goldGrad)"/>
+      <!-- Base Steps -->
+      <rect x="118" y="168" width="184" height="14" rx="4" fill="#2c4a7a" stroke="url(#goldGrad)" stroke-width="1.2"/>
+      <!-- Right building -->
+      <rect x="300" y="106" width="76" height="76" rx="8" fill="#172d50" stroke="#365787" stroke-width="1.5"/>
+      <rect x="314" y="122" width="16" height="16" rx="3" fill="#f5d576" fill-opacity="0.7"/>
+      <rect x="342" y="122" width="16" height="16" rx="3" fill="#5e87bf" fill-opacity="0.5"/>
+      <rect x="314" y="148" width="44" height="12" rx="4" fill="#f5d576" fill-opacity="0.28"/>
+      <!-- Floating UI badge -->
+      <rect x="24" y="34" width="110" height="40" rx="10" fill="#0d1b33" stroke="#f5d576" stroke-opacity="0.65" stroke-width="1.2"/>
+      <circle cx="42" cy="54" r="6" fill="#18b47b"/>
+      <rect x="56" y="47" width="62" height="5" rx="2.5" fill="#fff" fill-opacity="0.9"/>
+      <rect x="56" y="57" width="42" height="4" rx="2" fill="#f5d576" fill-opacity="0.8"/>
+    </svg>
