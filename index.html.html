@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HALL HUNTER | College Halls On Demand</title>
+<style>
+:root{
+  --navy:#0c172b;
+  --navy2:#13233e;
+  --navy3:#1b3154;
+  --gold:#d6a92e;
+  --gold2:#f5d576;
+  --gold-soft:#fff7df;
+  --ink:#142033;
+  --muted:#64748b;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --line:#e5eaf2;
+  --white:#fff;
+  --green:#138a5e;
+  --red:#c64545;
+  --shadow-sm:0 4px 14px rgba(12,23,43,0.06);
+  --shadow-md:0 12px 32px rgba(12,23,43,0.10);
+  --shadow-lg:0 24px 60px rgba(12,23,43,0.18);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(214,169,46,0.06), transparent 28%),
+    radial-gradient(circle at 88% 4%, rgba(19,35,62,0.05), transparent 30%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,Inter,sans-serif;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;transition:all .22s ease}
+button:active{transform:scale(.98)}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  min-height:78px;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(229,234,242,0.9);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px max(4vw,18px);
+  position:sticky;
+  top:0;
+  z-index:20;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:0 6px 24px rgba(12,23,43,0.04);
+}
+.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:900;letter-spacing:1.8px}
+.mark{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  border:2px solid var(--gold);
+  display:grid;place-items:center;
+  font-size:23px;font-weight:900;color:var(--gold2);
+  box-shadow:0 8px 18px rgba(12,23,43,0.18);
+}
+.brand small{display:block;font-size:8px;letter-spacing:1.5px;color:#64748b;font-weight:800;margin-top:2px}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{color:#2c3b52;text-decoration:none;font-size:14px;font-weight:700;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--gold);transition:width .22s ease}
+.nav a:hover{color:var(--navy)}
+.nav a:hover::after{width:100%}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ===== BUTTONS ===== */
+.btn{
+  padding:10px 16px;border-radius:12px;font-weight:750;
+  background:var(--navy);color:#fff;position:relative;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(12,23,43,0.14)}
+.btn.gold{
+  background:linear-gradient(135deg,#e2b638,#c99a1e);
+  color:#111d30;
+  box-shadow:0 8px 20px rgba(214,169,46,0.28);
+}
+.btn.gold:hover{filter:brightness(1.05)}
+.btn.light{background:#eef2f7;color:var(--navy)}
+.btn.light:hover{background:#e2e8f0}
+.btn.outline{background:#fff;border:1px solid #cbd5e1;color:var(--navy)}
+.btn.outline:hover{border-color:var(--navy);background:#f8fafc}
+.btn.small{padding:7px 12px;font-size:12px;border-radius:10px}
+.btn.ok{background:linear-gradient(135deg,#18a16d,#117a53);color:#fff}
+.btn.no{background:linear-gradient(135deg,#d9534f,#b33a3a);color:#fff}
+.badge{background:var(--red);color:#fff;border-radius:999px;padding:2px 7px;font-size:11px;margin-inline-start:4px;font-weight:800;box-shadow:0 2px 8px rgba(198,69,69,0.35)}
+
+/* ===== HERO WITH VECTOR GRAPHICS ===== */
+.hero{
+  background:
+    radial-gradient(circle at 80% 25%, rgba(214,169,46,0.22), transparent 36%),
+    radial-gradient(circle at 15% 85%, rgba(56,115,196,0.20), transparent 38%),
+    linear-gradient(125deg,#091324 0%,#122543 55%,#1b355c 100%);
+  color:#fff;
+  padding:82px max(6vw,24px) 92px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at center, black 40%, transparent 90%);
+  pointer-events:none;
+}
+.hero-wave{
+  position:absolute;bottom:-1px;left:0;width:100%;height:56px;display:block;pointer-events:none;
+}
+.hero-inner{
+  max-width:1200px;margin:auto;position:relative;z-index:2;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:46px;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--gold2);font-weight:800;letter-spacing:1.8px;font-size:11px;
+  background:rgba(214,169,46,0.12);border:1px solid rgba(245,213,118,0.28);
+  padding:6px 12px;border-radius:999px;
+}
+.eyebrow.dark{
+  color:#946d0d;background:#fff4d1;border:1px solid #f0da92;
+}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.16;margin:18px 0 16px;font-weight:900}
+.hero h1 span{
+  background:linear-gradient(90deg,#f6d97e,#d6a92e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:#d3ddeb;line-height:1.95;max-width:590px;font-size:16.5px;margin:0}
+
+/* HERO VISUAL ILLUSTRATION CARD */
+.hero-visual{
+  position:relative;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:26px;
+  padding:24px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 24px 60px rgba(0,0,0,0.28);
+}
+.hero-svg-box{
+  background:linear-gradient(180deg, rgba(9,19,36,0.65), rgba(19,38,68,0.45));
+  border:1px solid rgba(245,213,118,0.18);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:16px;
+}
+.hero-svg-box svg{width:100%;height:auto;display:block}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.quick{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:14px;padding:14px 15px;
+  transition:transform .2s ease, background .2s ease;
+}
+.quick:hover{transform:translateY(-2px);background:rgba(255,255,255,0.12)}
+.quick b{display:block;font-size:21px;color:var(--gold2);margin-bottom:2px}
+.quick span{font-size:12px;color:#d6e0ed}
+
+/* ===== SECTIONS ===== */
+.section{max-width:1200px;margin:0 auto;padding:66px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.section h2{font-size:clamp(26px,3vw,34px);color:var(--navy);margin:10px 0 6px;font-weight:900}
+.muted{color:var(--muted)}
+
+/* ===== CATEGORIES ===== */
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:20px 12px;text-align:center;font-weight:800;color:var(--navy);
+  box-shadow:var(--shadow-sm);cursor:pointer;position:relative;overflow:hidden;
+  transition:all .24s ease;font-size:13px;
+}
+.cat::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--navy),var(--gold));
+  transform:scaleX(0);transition:transform .24s ease;
+}
+.cat:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:#d5dfed}
+.cat:hover::before{transform:scaleX(1)}
+.cat-ico{
+  width:52px;height:52px;margin:0 auto 12px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#f0f5fc,#e6edf8);
+  color:var(--navy);
+}
+.cat-ico svg{width:26px;height:26px}
+
+/* ===== COURSE TOOLS & CARDS ===== */
+.course-tools{
+  display:grid;grid-template-columns:2fr 1fr;gap:14px;
+  background:#fff;padding:18px;border-radius:18px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  margin:8px 0 14px;
+}
+.course-tools .field{margin:0}
+.course-count{font-size:13px;margin:10px 0 20px;font-weight:600}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.course{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;
+  transition:all .26s ease;
+}
+.course:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:#cfd9e8}
+.course-art{
+  height:142px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+}
+.course-art.c-comp{background:linear-gradient(135deg,#0f2342,#1f477a)}
+.course-art.c-lang{background:linear-gradient(135deg,#1d2948,#3d4d82)}
+.course-art.c-prog{background:linear-gradient(135deg,#0b1d33,#15455f)}
+.course-art.c-acc{background:linear-gradient(135deg,#102a38,#1c5660)}
+.course-art.c-soft{background:linear-gradient(135deg,#2a2140,#4a3a70)}
+.course-art.c-des{background:linear-gradient(135deg,#3a1e35,#6e3254)}
+.course-art.c-mkt{background:linear-gradient(135deg,#1c2a3a,#2d526a)}
+.course-art.c-law{background:linear-gradient(135deg,#202430,#464859)}
+.course-art-pattern{
+  position:absolute;inset:0;opacity:0.16;pointer-events:none;
+}
+.course-badge-icon{
+  position:relative;z-index:2;
+  width:64px;height:64px;border-radius:18px;
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(6px);
+  display:grid;place-items:center;
+  color:#f8dc81;font-size:28px;font-weight:900;
+  box-shadow:0 10px 24px rgba(0,0,0,0.22);
+}
+.course-dur-pill{
+  position:absolute;top:12px;left:12px;z-index:2;
+  background:rgba(9,19,36,0.58);color:#fff;
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;
+  backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.18);
+}
+.course-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.tag{
+  display:inline-block;align-self:flex-start;
+  background:var(--gold-soft);color:#856108;
+  border:1px solid #f0da96;
+  padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;
+}
+.course h3{margin:12px 0 8px;color:var(--navy);font-size:17px;line-height:1.4}
+.course p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 10px;flex:1}
+.course-trainer{font-size:12px;color:#475569;font-weight:600;display:flex;align-items:center;gap:6px}
+.course-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:14px;margin-top:14px;
+}
+.price{font-weight:900;color:#9b7009;font-size:19px}
+
+/* ===== FEATURES ===== */
+.features{
+  background:linear-gradient(180deg,#ffffff 0%,#f7f9fc 100%);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.feature{
+  padding:28px 24px;border:1px solid var(--line);border-radius:20px;
+  background:#fff;box-shadow:var(--shadow-sm);transition:all .24s ease;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#d5e0ef}
+.feature .ico-wrap{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,#0f203b,#1f3b66);
+  color:var(--gold2);
+  display:grid;place-items:center;margin-bottom:16px;
+  box-shadow:0 10px 22px rgba(12,23,43,0.16);
+}
+.feature .ico-wrap svg{width:28px;height:28px}
+.feature b{display:block;margin:0 0 8px;color:var(--navy);font-size:18px}
+
+/* ===== CTA BANNER ===== */
+.cta{
+  background:
+    radial-gradient(circle at 12% 50%, rgba(214,169,46,0.22), transparent 38%),
+    linear-gradient(125deg,#0d1b33,#1b355c);
+  color:white;border-radius:26px;padding:42px 38px;
+  display:flex;justify-content:space-between;align-items:center;gap:28px;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.cta h2{color:white;margin:0 0 10px;font-size:clamp(24px,3vw,32px)}
+.cta p{color:#d5dfed;margin:0;line-height:1.8;max-width:620px}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#091324;color:#cbd4e2;
+  padding:40px max(5vw,22px);
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  border-top:3px solid var(--gold);
+}
+.footer b{color:var(--gold2);font-size:18px;letter-spacing:1.5px}
+
+/* ===== MODALS ===== */
+.modal{
+  position:fixed;inset:0;background:rgba(7,16,32,0.68);
+  backdrop-filter:blur(5px);
+  display:none;align-items:center;justify-content:center;padding:18px;z-index:40;
+}
+.modal.show{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.dialog{
+  width:min(680px,100%);max-height:90vh;overflow:auto;
+  background:#fff;border-radius:22px;padding:28px;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+}
+.dialog h2{margin:0 0 12px;color:var(--navy);font-size:24px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:800;color:#475569}
+.field input,.field select,.field textarea{
+  border:1px solid #d5deea;border-radius:11px;padding:12px 13px;background:#fafcff;min-width:0;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,169,46,0.18);background:#fff;
+}
+.wide{grid-column:1/-1}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+
+/* ===== DASHBOARD ===== */
+.dashboard{display:none;min-height:80vh}
+.dash-wrap{display:grid;grid-template-columns:255px 1fr;min-height:80vh}
+.side{
+  background:linear-gradient(180deg,#0c172b 0%,#122543 100%);
+  color:#fff;padding:26px 16px;
+}
+.side h3{color:var(--gold2);font-size:12px;letter-spacing:1.6px;margin:0 0 16px 8px}
+.side button{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:start;
+  background:transparent;color:#dce4f0;padding:12px 14px;border-radius:12px;margin:5px 0;font-weight:650;
+}
+.side button.active,.side button:hover{background:rgba(255,255,255,0.12);color:var(--gold2)}
+.dash-main{padding:30px;overflow:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:22px 0}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.stat::after{
+  content:"";position:absolute;bottom:0;right:0;left:0;height:4px;
+  background:linear-gradient(90deg,var(--navy),var(--gold));
+}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:30px;color:var(--navy);margin-top:8px;font-weight:900}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:22px;margin-top:18px;overflow:auto;box-shadow:var(--shadow-sm);
+}
+.panel h3{margin-top:0;color:var(--navy)}
+.table{width:100%;border-collapse:collapse;min-width:650px}
+.table th,.table td{text-align:start;padding:13px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.table th{color:#475569;background:#f8fafc;font-weight:800}
+.status{padding:5px 10px;border-radius:999px;background:#fff3d0;color:#8a650a;font-size:11px;font-weight:800}
+.status.ok{background:#e4f6ed;color:#14734c}
+.status.no{background:#fdeaea;color:#a33}
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:22px;left:22px;background:#0c172b;color:#fff;
+  padding:14px 20px;border-radius:13px;z-index:60;display:none;
+  box-shadow:0 14px 35px rgba(0,0,0,0.28);border-right:4px solid var(--gold);font-weight:650;
+}
+.user-pill{
+  font-size:12px;background:#eef3fa;color:var(--navy);
+  padding:8px 13px;border-radius:999px;font-weight:800;border:1px solid #d5e0ee;
+}
+
+@media(max-width:980px){
+  .nav{display:none}
+  .hero-inner{grid-template-columns:1fr}
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .courses{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .dash-wrap{grid-template-columns:1fr}
+  .side{display:flex;gap:6px;overflow:auto;padding:10px}
+  .side h3{display:none}
+  .side button{white-space:nowrap;width:auto}
+  .dash-main{padding:18px}
+}
+@media(max-width:580px){
+  .topbar{padding:8px 13px}
+  .brand{font-size:13px}
+  .mark{width:36px;height:36px;font-size:19px}
+  .actions .btn{padding:8px 10px;font-size:11px}
+  .hero{padding:52px 18px 72px}
+  .section{padding:44px 16px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .courses{grid-template-columns:1fr}
+  .course-tools{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .cta{display:block;padding:28px 22px}
+  .cta .btn{margin-top:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <div class="mark">H</div>
+  <div>HALL HUNTER<small>COLLEGE HALLS · ON DEMAND</small></div>
+ </div>
+ <nav class="nav">
+  <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="#courses" data-ar="الكورسات" data-en="Courses">الكورسات</a>
+  <a href="#about" data-ar="عن المنصة" data-en="About">عن المنصة</a>
+  <a href="#partners" data-ar="للشركات والأكاديميات" data-en="For partners">للشركات والأكاديميات</a>
+ </nav>
+ <div class="actions">
+  <span class="user-pill hidden" id="userPill"></span>
+  <button class="btn light small" onclick="toggleLang()" id="langBtn">EN</button>
+  <button class="btn outline small" id="studentBtn" onclick="openStudentRegister()" data-ar="إنشاء حساب جديد (طلاب)" data-en="Student Sign Up">إنشاء حساب جديد (طلاب)</button>
+  <button class="btn gold small" id="supervisorBtn" onclick="openSupervisorAuth()" data-ar="إنشاء حساب / دخول كمشرف" data-en="Supervisor Sign Up / Login">إنشاء حساب / دخول كمشرف</button>
+  <button class="btn outline small" id="companyBtn" onclick="openCompanyRegister()" data-ar="حساب أكاديمية / شركة" data-en="Academy / Company">حساب أكاديمية / شركة</button>
+  <button class="btn outline small hidden" id="dashBtn" onclick="showDashboard()"><span data-ar="لوحة الإدارة" data-en="Admin Panel">لوحة الإدارة</span> <span class="badge hidden" id="notifBadge">0</span></button>
+  <button class="btn outline small hidden" id="logoutHeaderBtn" onclick="logout()" data-ar="خروج" data-en="Logout">خروج</button>
+ </div>
+</header>
+
+<main id="public">
+<section class="hero" id="home">
+ <div class="hero-grid-bg"></div>
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">✦ COLLEGE HALLS · ON DEMAND</div>
+   <h1 data-ar="طوّر مهاراتك،<br><span>واصنع فرصتك</span>" data-en="Build your skills,<br><span>unlock your future</span>">طوّر مهاراتك،<br><span>واصنع فرصتك</span></h1>
+   <p data-ar="كورسات عملية بأسعار مناسبة، في قاعات جامعية مجهزة بعد انتهاء اليوم الدراسي. اختار مجالك ومدربك وموعدك، وسيب علينا التنظيم." data-en="Practical courses at affordable prices, hosted in university halls after class hours. Choose your field, trainer and schedule — we take care of the rest.">كورسات عملية بأسعار مناسبة، في قاعات جامعية مجهزة بعد انتهاء اليوم الدراسي. اختار مجالك ومدربك وموعدك، وسيب علينا التنظيم.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+    <button class="btn gold" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})" data-ar="اكتشف الكورسات ←" data-en="Explore courses →">اكتشف الكورسات ←</button>
+    <button class="btn outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.35)" onclick="openStudentRegister()" data-ar="سجّل كطالب" data-en="Join as Student">سجّل كطالب</button>
+    <button class="btn outline" style="background:rgba(214,169,46,0.12);color:#f5d576;border-color:rgba(245,213,118,0.45)" onclick="openCompanyRegister()" data-ar="تعاقد كأكاديمية / شركة" data-en="Partner as Academy">تعاقد كأكاديمية / شركة</button>
+   </div>
+  </div>
+
+  <!-- Custom Architectural Vector Illustration Card -->
+  <div class="hero-visual">
+   <div class="hero-svg-box">
+    <svg viewBox="0 0 420 215" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hall Hunter Campus Illustration">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="420" y2="215" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f6d97e"/>
+          <stop offset="100%" stop-color="#c99a1e"/>
+        </linearGradient>
+        <linearGradient id="bldgGrad" x1="0" y1="40" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#223e6b"/>
+          <stop offset="100%" stop-color="#11223d"/>
+        </linearGradient>
+      </defs>
+      <!-- Glow orb -->
+      <circle cx="345" cy="48" r="36" fill="#f5d576" fill-opacity="0.16"/>
+      <circle cx="345" cy="48" r="18" fill="url(#goldGrad)" fill-opacity="0.9"/>
+      <!-- Subtle orbit -->
+      <ellipse cx="210" cy="184" rx="188" ry="18" fill="#091324" fill-opacity="0.55"/>
+      <!-- Left building -->
+      <rect x="44" y="96" width="76" height="86" rx="8" fill="#172d50" stroke="#365787" stroke-width="1.5"/>
+      <rect x="58" y="112" width="16" height="16" rx="3" fill="#f5d576" fill-opacity="0.7"/>
+      <rect x="86" y="112" width="16" height="16" rx="3" fill="#5e87bf" fill-opacity="0.5"/>
+      <rect x="58" y="140" width="16" height="16" rx="3" fill="#5e87bf" fill-opacity="0.5"/>
+      <rect x="86" y="140" width="16" height="16" rx="3" fill="#f5d576" fill-opacity="0.7"/>
+      <!-- Main University Hall -->
+      <polygon points="118,84 210,36 302,84" fill="#1a345c" stroke="url(#goldGrad)" stroke-width="2"/>
+      <rect x="130" y="84" width="160" height="98" rx="6" fill="url(#bldgGrad)" stroke="#3d6196" stroke-width="1.5"/>
+      <!-- Columns -->
+      <rect x="148" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <rect x="180" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <rect x="226" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <rect x="258" y="96" width="14" height="72" rx="4" fill="#dce7f5" fill-opacity="0.85"/>
+      <!-- Main Gate -->
+      <rect x="196" y="128" width="28" height="40" rx="6" fill="url(#goldGrad)"/>
+      <!-- Base Steps -->
+      <rect x="118" y="168" width="184" height="14" rx="4" fill="#2c4a7a" stroke="url(#goldGrad)" stroke-width="1.2"/>
+      <!-- Right building -->
+      <rect x="300" y="106" width="76" height="76" rx="8" fill="#172d50" stroke="#365787" stroke-width="1.5"/>
+      <rect x="314" y="122" width="16" height="16" rx="3" fill="#f5d576" fill-opacity="0.7"/>
+      <rect x="342" y="122" width="16" height="16" rx="3" fill="#5e87bf" fill-opacity="0.5"/>
+      <rect x="314" y="148" width="44" height="12" rx="4" fill="#f5d576" fill-opacity="0.28"/>
+      <!-- Floating UI badge -->
+      <rect x="24" y="34" width="110" height="40" rx="10" fill="#0d1b33" stroke="#f5d576" stroke-opacity="0.65" stroke-width="1.2"/>
+      <circle cx="42" cy="54" r="6" fill="#18b47b"/>
+      <rect x="56" y="47" width="62" height="5" rx="2.5" fill="#fff" fill-opacity="0.9"/>
+      <rect x="56" y="57" width="42" height="4" rx="2" fill="#f5d576" fill-opacity="0.8"/>
+    </svg>
+   </div>
+   <div class="quick-grid">
+    <div class="quick"><b>6+</b><span data-ar="مجالات تدريب" data-en="Training fields">مجالات تدريب</span></div>
+    <div class="quick"><b>40</b><span data-ar="كورس عملي" data-en="Featured courses">كورس عملي</span></div>
+    <div class="quick"><b>Flexible</b><span data-ar="مواعيد مرنة" data-en="Flexible schedules">مواعيد مرنة</span></div>
+    <div class="quick"><b>Value</b><span data-ar="أسعار مناسبة" data-en="Affordable pricing">أسعار مناسبة</span></div>
+   </div>
+  </div>
+ </div>
+ <svg class="hero-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,32 C240,68 480,0 720,28 C960,56 1200,4 1440,30 L1440,56 L0,56 Z" fill="#f4f7fb"/>
+ </svg>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div>
+   <div class="eyebrow dark">LEARN YOUR WAY</div>
+   <h2 data-ar="اكتشف مجالات التدريب" data-en="Explore training categories">اكتشف مجالات التدريب</h2>
+   <div class="muted" data-ar="اختار المجال اللي يناسب طموحك واضغط للتصفية السريعة" data-en="Pick your field to filter courses instantly">اختار المجال اللي يناسب طموحك واضغط للتصفية السريعة</div>
+  </div>
+ </div>
+ <div class="categories">
+  <div class="cat" onclick="filterByCat('Computer Skills')">
+   <div class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+   Computer Skills
+  </div>
+  <div class="cat" onclick="filterByCat('Languages')">
+   <div class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+   Languages
+  </div>
+  <div class="cat" onclick="filterByCat('Programming & IT')">
+   <div class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
+   Programming & IT
+  </div>
+  <div class="cat" onclick="filterByCat('Accounting & Finance')">
+   <div class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg></div>
+   Accounting
+  </div>
+  <div class="cat" onclick="filterByCat('Soft Skills & Management')">
+   <div class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+   Soft Skills
+  </div>
+  <div class="cat" onclick="filterByCat('Design & Media')">
+   <div class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></div>
+   Design & Media
+  </div>
+ </div>
+</section>
+
+<section class="section" id="courses">
+ <div class="section-head">
+  <div>
+   <div class="eyebrow dark">FEATURED PROGRAMS</div>
+   <h2 data-ar="كورسات مختارة" data-en="Featured courses">كورسات مختارة</h2>
+   <div class="muted" data-ar="ابدأ رحلتك بكورس عملي يناسبك في قاعات مجهزة" data-en="Start with a practical course in equipped halls">ابدأ رحلتك بكورس عملي يناسبك في قاعات مجهزة</div>
+  </div>
+  <button class="btn outline small" onclick="openStudentRegister()" data-ar="إنشاء حساب طالب" data-en="Student Sign Up">إنشاء حساب طالب</button>
+ </div>
+ <div class="course-tools">
+  <div class="field"><label data-ar="ابحث عن كورس" data-en="Search courses">ابحث عن كورس</label><input id="courseSearch" type="search" placeholder="مثال: Excel, Freelancing, صيانة..." oninput="renderCourses()"></div>
+  <div class="field"><label data-ar="تصفية حسب المجال" data-en="Filter by category">تصفية حسب المجال</label><select id="courseCategory" onchange="renderCourses()"><option value="all" data-ar="كل المجالات" data-en="All categories">كل المجالات</option></select></div>
+ </div>
+ <div class="muted course-count" id="courseCount"></div>
+ <div class="courses" id="courseList"></div>
+</section>
+
+<section class="features" id="about">
+ <div class="section">
+  <div class="eyebrow dark">WHY HALL HUNTER</div>
+  <h2 data-ar="فرصة تدريب بتكلفة أذكى" data-en="Smarter training opportunities">فرصة تدريب بتكلفة أذكى</h2>
+  <div class="feature-grid">
+   <div class="feature">
+    <div class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+    <b data-ar="استغلال أفضل للقاعات" data-en="Better use of university halls">استغلال أفضل للقاعات</b>
+    <span class="muted" data-ar="نستفيد من القاعات بعد انتهاء المحاضرات في تقديم تدريبات منظمة ومجهزة." data-en="We make productive use of halls after lectures for organized training.">نستفيد من القاعات بعد انتهاء المحاضرات في تقديم تدريبات منظمة ومجهزة.</span>
+   </div>
+   <div class="feature">
+    <div class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0M12 6v12"/></svg></div>
+    <b data-ar="أسعار في المتناول" data-en="Affordable pricing">أسعار في المتناول</b>
+    <span class="muted" data-ar="نوفر بدائل تدريبية بتكلفة أقل من كثير من الخيارات الخارجية." data-en="Access training options at a lower cost than many external alternatives.">نوفر بدائل تدريبية بتكلفة أقل من كثير من الخيارات الخارجية.</span>
+   </div>
+   <div class="feature">
+    <div class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 14h4M8 17h8"/></svg></div>
+    <b data-ar="تنظيم من مكان واحد" data-en="One organized platform">تنظيم من مكان واحد</b>
+    <span class="muted" data-ar="اختيار الكورس والمدرب والموعد والقاعة من خلال تجربة حجز واحدة." data-en="Choose a course, trainer, time and hall through one booking experience.">اختيار الكورس والمدرب والموعد والقاعة من خلال تجربة حجز واحدة.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="partners">
+ <div class="cta">
+  <div>
+   <div class="eyebrow" style="margin-bottom:10px">★ PARTNERSHIPS</div>
+   <h2 data-ar="هل أنت أكاديمية أو شركة تدريب؟" data-en="Are you a training academy or company?">هل أنت أكاديمية أو شركة تدريب؟</h2>
+   <p data-ar="سجّل طلب تعاقد جديد الآن لتقديم كورساتك في قاعات HALL HUNTER، وسيتواصل معك فريق الإدارة فور المراجعة." data-en="Register a partnership request now to offer your courses in HALL HUNTER halls. Our admin team will review and reach out.">سجّل طلب تعاقد جديد الآن لتقديم كورساتك في قاعات HALL HUNTER، وسيتواصل معك فريق الإدارة فور المراجعة.</p>
+  </div>
+  <button class="btn gold" style="padding:14px 24px;font-size:14px;white-space:nowrap" onclick="openCompanyRegister()" data-ar="إنشاء حساب أكاديمية أو شركة" data-en="Register Academy or Company">إنشاء حساب أكاديمية أو شركة</button>
+ </div>
+</section>
+</main>
+
+<section id="dashboard" class="dashboard"><div class="dash-wrap">
+ <aside class="side">
+  <h3>HALL HUNTER ADMIN</h3>
+  <button class="active" onclick="showTab('overview',this)">▦ <span data-ar="نظرة عامة" data-en="Overview">نظرة عامة</span></button>
+  <button onclick="showTab('bookings',this)">▤ <span data-ar="الحجوزات" data-en="Bookings">الحجوزات</span></button>
+  <button onclick="showTab('coursesAdmin',this)">▣ <span data-ar="إدارة الكورسات" data-en="Courses">إدارة الكورسات</span></button>
+  <button onclick="showTab('rooms',this)">▤ <span data-ar="القاعات" data-en="Halls">القاعات</span></button>
+  <button onclick="showTab('team',this)">♙ <span data-ar="المشرفون" data-en="Supervisors">المشرفون</span> <span class="badge hidden" id="sideSupBadge">0</span></button>
+  <button onclick="showTab('companies',this)">🏢 <span data-ar="الشركات والأكاديميات" data-en="Companies">الشركات والأكاديميات</span> <span class="badge hidden" id="sideCompBadge">0</span></button>
+  <button onclick="backToSite()">🌐 <span data-ar="العودة للموقع" data-en="Back to site">العودة للموقع</span></button>
+  <button onclick="logout()">↪ <span data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span></button>
+ </aside>
+ <div class="dash-main">
+  <div id="overview" class="tab"><div class="eyebrow dark">CONTROL CENTER</div><h2 data-ar="لوحة تحكم الإدارة" data-en="Admin dashboard">لوحة تحكم الإدارة</h2><div class="muted" id="adminRoleInfo"></div><div class="stats"><div class="stat"><span data-ar="إجمالي الحجوزات" data-en="Total bookings">إجمالي الحجوزات</span><b id="statBookings">0</b></div><div class="stat"><span data-ar="طلبات الإشراف المعلقة" data-en="Pending supervisors">طلبات الإشراف المعلقة</span><b id="statRequests">0</b></div><div class="stat"><span data-ar="طلبات الشركات الجديدة" data-en="New company requests">طلبات الشركات الجديدة</span><b id="statCompanies">0</b></div><div class="stat"><span data-ar="المستخدمون المسجلون" data-en="Total users">المستخدمون المسجلون</span><b id="statUsers">0</b></div></div><div class="panel"><h3 data-ar="أحدث الحجوزات" data-en="Recent bookings">أحدث الحجوزات</h3><div id="recentBookings"></div></div></div>
+  <div id="bookings" class="tab hidden"><h2 data-ar="إدارة الحجوزات" data-en="Manage bookings">إدارة الحجوزات</h2><div class="panel" id="allBookings"></div></div>
+  <div id="coursesAdmin" class="tab hidden"><h2 data-ar="إدارة الكورسات" data-en="Manage courses">إدارة الكورسات</h2><div class="panel"><div id="adminCourses"></div></div></div>
+  <div id="rooms" class="tab hidden"><h2 data-ar="القاعات والمواعيد" data-en="Halls & schedules">القاعات والمواعيد</h2><div class="panel"><table class="table"><tr><th>Hall</th><th data-ar="السعة" data-en="Capacity">السعة</th><th data-ar="الموقع" data-en="Location">الموقع</th></tr><tr><td>Hall A</td><td>30</td><td>Campus</td></tr><tr><td>Hall B</td><td>50</td><td>Campus</td></tr><tr><td>Lab C</td><td>24</td><td>Computer Lab</td></tr></table></div></div>
+  <div id="team" class="tab hidden">
+   <h2 data-ar="إدارة المشرفين وطلبات الانضمام" data-en="Supervisors & requests">إدارة المشرفين وطلبات الانضمام</h2>
+   <div class="panel"><h3 data-ar="طلبات مشرفين بانتظار قرارك" data-en="Pending supervisor requests">طلبات مشرفين بانتظار قرارك</h3><div id="supervisorRequestsTable"></div></div>
+   <div class="panel"><h3 data-ar="المشرفون والمستخدمون المسجلون" data-en="Registered users">المشرفون والمستخدمون المسجلون</h3><div id="usersTable"></div></div>
+  </div>
+  <div id="companies" class="tab hidden">
+   <h2 data-ar="طلبات التعاقد من الشركات والأكاديميات" data-en="Academy & company partnership requests">طلبات التعاقد من الشركات والأكاديميات</h2>
+   <div class="panel"><div id="companiesTable"></div></div>
+  </div>
+ </div>
+</div></section>
+
+<footer class="footer">
+ <div><b>HALL HUNTER</b><div style="font-size:11px;letter-spacing:1.2px;margin-top:4px;color:#94a3b8">COLLEGE HALLS · ON DEMAND</div></div>
+ <div data-ar="التعلّم أقرب، والفرص أكبر." data-en="Learning closer. Opportunities bigger.">التعلّم أقرب، والفرص أكبر.</div>
+ <div>© 2026 HALL HUNTER</div>
+</footer>
+
+<div class="modal" id="modal"><div class="dialog"><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+const USE_FIREBASE = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
+let auth = null, db = null, provider = null;
+if (USE_FIREBASE) {
+  const app = initializeApp(FIREBASE_CONFIG);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  provider = new GoogleAuthProvider();
+}
+
+const courses = [
+{id:1,cat:'Computer Skills',name:'ICDL & Digital Skills',ar:'ICDL والمهارات الرقمية',desc:'Computer essentials, Office apps and digital productivity.',ard:'أساسيات الكمبيوتر والمهارات الرقمية واستخدام البرامج اليومية.',price:850,trainer:'HALL HUNTER Academy',duration:'4 weeks',icon:'⌘'},
+{id:2,cat:'Languages',name:'English Conversation',ar:'محادثة اللغة الإنجليزية',desc:'Build confidence in speaking and everyday communication.',ard:'طوّر ثقتك في التحدث والتواصل باللغة الإنجليزية.',price:700,trainer:'Language Hub',duration:'6 weeks',icon:'ABC'},
+{id:3,cat:'Programming & IT',name:'Web Development',ar:'تطوير مواقع الويب',desc:'Learn HTML, CSS and JavaScript by building projects.',ard:'تعلم HTML وCSS وJavaScript من خلال تطبيقات عملية.',price:1200,trainer:'Code Academy',duration:'8 weeks',icon:'</>'},
+{id:4,cat:'Programming & IT',name:'Python Programming',ar:'برمجة Python',desc:'Programming fundamentals, logic and practical Python.',ard:'أساسيات البرمجة والمنطق والتطبيق العملي بلغة بايثون.',price:1100,trainer:'Tech Skills',duration:'7 weeks',icon:'Py'},
+{id:5,cat:'Accounting & Finance',name:'Practical Accounting',ar:'المحاسبة العملية',desc:'Accounting principles, entries and real business cases.',ard:'مبادئ المحاسبة والقيود والتطبيقات العملية.',price:950,trainer:'Business Center',duration:'5 weeks',icon:'₤'},
+{id:6,cat:'Soft Skills & Management',name:'Communication & Leadership',ar:'مهارات التواصل والقيادة',desc:'Presentation, teamwork, leadership and time management.',ard:'العرض والتواصل والعمل الجماعي والقيادة وإدارة الوقت.',price:600,trainer:'Career Makers',duration:'3 weeks',icon:'↗'},
+{id:7,cat:'Design & Media',name:'Graphic Design & Photoshop',ar:'التصميم الجرافيكي والفوتوشوب',desc:'Design principles, Photoshop tools and portfolio projects.',ard:'مبادئ التصميم وأدوات فوتوشوب وتنفيذ أعمال تصلح لملف أعمالك.',price:1000,trainer:'Creative Lab',duration:'6 weeks',icon:'✳'},
+{id:8,cat:'Marketing & Freelancing',name:'Digital Marketing',ar:'التسويق الرقمي',desc:'Social media, content strategy and campaign basics.',ard:'التسويق عبر السوشيال ميديا وصناعة المحتوى وإدارة الحملات.',price:900,trainer:'Market Pro',duration:'5 weeks',icon:'◎'},
+{id:9,cat:'Languages',name:'German A1',ar:'اللغة الألمانية A1',desc:'Start learning German with a structured beginner path.',ard:'ابدأ تعلم الألمانية من خلال برنامج تأسيسي منظم.',price:800,trainer:'Language Hub',duration:'8 weeks',icon:'DE'},
+{id:10,cat:'Computer Skills',name:'Microsoft Word Professional',ar:'كورس Microsoft Word احترافي',desc:'Documents, formatting, tables, references and professional reports.',ard:'كتابة وتنسيق المستندات والجداول والفهارس والتقارير بشكل احترافي.',price:500,trainer:'Office Skills Academy',duration:'3 weeks',icon:'W'},
+{id:11,cat:'Computer Skills',name:'Microsoft Excel from Basic to Advanced',ar:'كورس Excel من الصفر للاحتراف',desc:'Formulas, functions, charts, PivotTables and practical sheets.',ard:'المعادلات والدوال والرسوم البيانية وPivot Table وتطبيقات عملية.',price:750,trainer:'Office Skills Academy',duration:'5 weeks',icon:'X'},
+{id:12,cat:'Computer Skills',name:'PowerPoint Presentation Design',ar:'تصميم العروض التقديمية PowerPoint',desc:'Create clear, persuasive and professional presentations.',ard:'إعداد عروض تقديمية احترافية وجذابة وتنظيم الأفكار بصرياً.',price:550,trainer:'Office Skills Academy',duration:'3 weeks',icon:'P'},
+{id:13,cat:'Computer Skills',name:'Complete Microsoft Office Package',ar:'كورس Microsoft Office الشامل',desc:'Word, Excel, PowerPoint and practical office productivity.',ard:'Word وExcel وPowerPoint وتطبيقات عملية لمهارات العمل المكتبي.',price:1100,trainer:'Office Skills Academy',duration:'7 weeks',icon:'MS'},
+{id:14,cat:'Programming & IT',name:'Cybersecurity Fundamentals',ar:'أساسيات الأمن السيبراني',desc:'Security concepts, safe systems, threats and defensive practices.',ard:'مفاهيم الأمن السيبراني وأنواع التهديدات وحماية الأجهزة والبيانات بشكل دفاعي.',price:1250,trainer:'SecureTech',duration:'7 weeks',icon:'🔐'},
+{id:15,cat:'Programming & IT',name:'Computer Maintenance',ar:'صيانة الكمبيوتر واللاب توب',desc:'PC components, troubleshooting, Windows installation and maintenance.',ard:'التعرف على مكونات الكمبيوتر وتشخيص الأعطال وتثبيت ويندوز والصيانة الدورية.',price:950,trainer:'Tech Skills',duration:'5 weeks',icon:'🖥'},
+{id:16,cat:'Programming & IT',name:'Mobile Phone Maintenance',ar:'صيانة الموبايلات',desc:'Mobile hardware basics, diagnostics and safe repair workflow.',ard:'أساسيات هاردوير الهواتف وتشخيص الأعطال وخطوات الصيانة الآمنة.',price:1400,trainer:'Mobile Lab',duration:'8 weeks',icon:'📱'},
+{id:17,cat:'Design & Media',name:'Photography Basics',ar:'تعليم التصوير الفوتوغرافي',desc:'Camera settings, exposure, composition, lighting and practice.',ard:'إعدادات الكاميرا والتعريض والتكوين والإضاءة وتطبيقات تصوير عملية.',price:900,trainer:'Visual Academy',duration:'4 weeks',icon:'📷'},
+{id:18,cat:'Design & Media',name:'Video Editing & Montage',ar:'المونتاج وتحرير الفيديو',desc:'Editing workflow, storytelling, sound, transitions and export.',ard:'أساسيات المونتاج وبناء القصة والصوت والانتقالات وإخراج الفيديو.',price:1100,trainer:'Visual Academy',duration:'6 weeks',icon:'🎬'},
+{id:19,cat:'Soft Skills & Management',name:'Management Fundamentals',ar:'مبادئ الإدارة وManagement',desc:'Planning, organizing, leadership, control and decision-making.',ard:'التخطيط والتنظيم والقيادة والرقابة واتخاذ القرارات الإدارية.',price:800,trainer:'Business Center',duration:'5 weeks',icon:'📋'},
+{id:20,cat:'Law & Politics',name:'Political Science & Public Policy',ar:'العلوم السياسية والسياسات العامة',desc:'Understand political systems, public policy and institutions.',ard:'فهم النظم السياسية والسياسات العامة والمؤسسات وصناعة القرار.',price:850,trainer:'Civic Learning Hub',duration:'5 weeks',icon:'⚖'},
+{id:21,cat:'Law & Politics',name:'Legal Skills for Beginners',ar:'المهارات القانونية لطلاب حقوق',desc:'Legal research, case reading, legal writing and argument basics.',ard:'البحث القانوني وقراءة الأحكام والكتابة القانونية ومهارات بناء الحجة.',price:900,trainer:'Legal Skills Center',duration:'5 weeks',icon:'§'},
+{id:22,cat:'Law & Politics',name:'Contract Drafting & Legal English',ar:'صياغة العقود والإنجليزية القانونية',desc:'Contract structure, clauses, terminology and drafting practice.',ard:'أجزاء العقود والبنود والمصطلحات والتدريب على الصياغة القانونية.',price:1000,trainer:'Legal Skills Center',duration:'5 weeks',icon:'📄'},
+{id:23,cat:'Accounting & Finance',name:'Cost Accounting',ar:'محاسبة التكاليف',desc:'Cost classification, job costing, process costing and decisions.',ard:'تبويب التكاليف وحساب تكلفة الأوامر والمراحل ودعم القرارات.',price:950,trainer:'Business Center',duration:'5 weeks',icon:'₵'},
+{id:24,cat:'Accounting & Finance',name:'Financial Analysis & Excel',ar:'التحليل المالي باستخدام Excel',desc:'Read financial statements, ratios, budgets and dashboards.',ard:'تحليل القوائم المالية والنسب والموازنات ولوحات متابعة الأداء.',price:1050,trainer:'Finance Lab',duration:'6 weeks',icon:'📈'},
+{id:25,cat:'Accounting & Finance',name:'Tax & E-Invoicing Basics',ar:'أساسيات الضرائب والفاتورة الإلكترونية',desc:'Tax concepts, documentation and introductory e-invoicing workflow.',ard:'مفاهيم ضريبية ومستندات العمل ومقدمة عن منظومة الفاتورة الإلكترونية.',price:850,trainer:'Finance Lab',duration:'4 weeks',icon:'🧾'},
+{id:26,cat:'Marketing & Freelancing',name:'Freelancing from Zero',ar:'العمل الحر Freelancing من الصفر',desc:'Choose a service, build a profile, price work and find clients.',ard:'اختيار مهارة وكتابة ملف شخصي وتسعير الخدمات والوصول للعملاء.',price:750,trainer:'Freelance Launch',duration:'4 weeks',icon:'🌐'},
+{id:27,cat:'Marketing & Freelancing',name:'Freelance Platforms & Client Handling',ar:'منصات العمل الحر والتعامل مع العملاء',desc:'Portfolio, proposals, client communication and project delivery.',ard:'بناء معرض أعمال وكتابة العروض والتواصل مع العملاء وتسليم المشاريع.',price:700,trainer:'Freelance Launch',duration:'3 weeks',icon:'💼'},
+{id:28,cat:'Marketing & Freelancing',name:'Social Media Management',ar:'إدارة صفحات السوشيال ميديا',desc:'Content calendars, community management and page analytics.',ard:'خطة المحتوى وإدارة التفاعل وتحليل أداء الصفحات.',price:800,trainer:'Market Pro',duration:'4 weeks',icon:'📱'},
+{id:29,cat:'Marketing & Freelancing',name:'SEO & Content Writing',ar:'تحسين محركات البحث وكتابة المحتوى',desc:'Keyword research, useful content and on-page SEO basics.',ard:'البحث عن الكلمات المفتاحية وكتابة المحتوى وتحسين صفحات المواقع.',price:850,trainer:'Market Pro',duration:'5 weeks',icon:'✍'},
+{id:30,cat:'Programming & IT',name:'Networking Fundamentals',ar:'أساسيات الشبكات والإنترنت',desc:'Network concepts, IP addressing, routers and troubleshooting.',ard:'مفاهيم الشبكات وعناوين IP والراوترات وتشخيص مشكلات الاتصال.',price:1000,trainer:'Net Academy',duration:'6 weeks',icon:'🌐'},
+{id:31,cat:'Programming & IT',name:'Database & SQL Basics',ar:'قواعد البيانات وSQL',desc:'Data modeling, tables, queries and relational database basics.',ard:'تصميم قواعد البيانات والجداول والاستعلامات وأساسيات SQL.',price:1000,trainer:'Code Academy',duration:'6 weeks',icon:'🗄'},
+{id:32,cat:'Programming & IT',name:'Data Analysis with Excel & Power BI',ar:'تحليل البيانات باستخدام Excel وPower BI',desc:'Clean data, build reports and create interactive dashboards.',ard:'تنظيف البيانات وإعداد التقارير ولوحات المعلومات التفاعلية.',price:1250,trainer:'Data Skills Lab',duration:'7 weeks',icon:'📊'},
+{id:33,cat:'Programming & IT',name:'AI Tools for Study & Work',ar:'استخدام أدوات الذكاء الاصطناعي للدراسة والعمل',desc:'Use AI tools responsibly for research, productivity and ideation.',ard:'استخدام أدوات الذكاء الاصطناعي بمسؤولية في البحث والإنتاجية وتوليد الأفكار.',price:700,trainer:'Future Skills',duration:'3 weeks',icon:'🤖'},
+{id:34,cat:'Soft Skills & Management',name:'Project Management Basics',ar:'أساسيات إدارة المشروعات',desc:'Project scope, planning, timelines, risks and teamwork.',ard:'نطاق المشروع والتخطيط والجداول الزمنية والمخاطر والعمل الجماعي.',price:950,trainer:'Career Makers',duration:'5 weeks',icon:'🗂'},
+{id:35,cat:'Soft Skills & Management',name:'Entrepreneurship & Business Model',ar:'ريادة الأعمال ونموذج العمل',desc:'Validate ideas, understand customers and build a business model.',ard:'اختبار الأفكار وفهم العملاء وبناء نموذج عمل قابل للتطوير.',price:900,trainer:'Business Center',duration:'5 weeks',icon:'🚀'},
+{id:36,cat:'Languages',name:'Business English',ar:'الإنجليزية للأعمال والمقابلات',desc:'Emails, meetings, CV language and job interview practice.',ard:'كتابة الإيميلات والاجتماعات والسيرة الذاتية والتدريب على المقابلات.',price:850,trainer:'Language Hub',duration:'5 weeks',icon:'EN'},
+{id:37,cat:'Languages',name:'German A1–A2',ar:'الألمانية A1–A2',desc:'Build beginner language skills for study and work.',ard:'تأسيس اللغة الألمانية للمبتدئين للدراسة والعمل.',price:1300,trainer:'Language Hub',duration:'10 weeks',icon:'DE'},
+{id:38,cat:'Design & Media',name:'UI/UX Design Fundamentals',ar:'أساسيات تصميم UI/UX',desc:'User research, wireframes, prototypes and usability.',ard:'بحث المستخدم وتصميم الهيكل الأولي والنماذج واختبار سهولة الاستخدام.',price:1100,trainer:'Creative Lab',duration:'6 weeks',icon:'✦'},
+{id:39,cat:'Design & Media',name:'Motion Graphics Basics',ar:'أساسيات الموشن جرافيك',desc:'Animate text and graphics for social and educational videos.',ard:'تحريك النصوص والعناصر لتصميم فيديوهات تعليمية وتسويقية.',price:1200,trainer:'Visual Academy',duration:'6 weeks',icon:'🎞'},
+{id:40,cat:'Soft Skills & Management',name:'CV, LinkedIn & Job Interview Skills',ar:'كتابة CV وLinkedIn ومهارات المقابلات',desc:'Build a strong CV, improve LinkedIn and practice interviews.',ard:'إعداد سيرة ذاتية قوية وتحسين LinkedIn والتدرب على مقابلات العمل.',price:650,trainer:'Career Makers',duration:'3 weeks',icon:'🧑‍💼'}
+];
+
+const catClass = cat => ({
+  'Computer Skills':'c-comp',
+  'Languages':'c-lang',
+  'Programming & IT':'c-prog',
+  'Accounting & Finance':'c-acc',
+  'Soft Skills & Management':'c-soft',
+  'Design & Media':'c-des',
+  'Marketing & Freelancing':'c-mkt',
+  'Law & Politics':'c-law'
+}[cat] || 'c-comp');
+
+let lang = 'ar';
+let currentUser = null;
+let users = JSON.parse(localStorage.getItem('hh_users') || '[]');
+let requests = JSON.parse(localStorage.getItem('hh_sup_requests') || '[]');
+let companyApps = JSON.parse(localStorage.getItem('hh_company_apps') || '[]');
+let bookings = JSON.parse(localStorage.getItem('hh_bookings') || '[]');
+
+const $ = id => document.getElementById(id);
+const t = (a, e) => lang === 'ar' ? a : e;
+const isAdminRole = u => u && (u.role === 'super_admin' || (u.role === 'admin' && u.status === 'approved'));
+
+function toastMsg(s){const el=$('toast');el.textContent=s;el.style.display='block';clearTimeout(el._tm);el._tm=setTimeout(()=>el.style.display='none',3500)}
+function showModal(html){$('modalContent').innerHTML=html;$('modal').classList.add('show')}
+window.closeModal = function(){$('modal').classList.remove('show')};
+
+window.filterByCat = function(cat){
+  const sel = $('courseCategory');
+  if (sel) { sel.value = cat; renderCourses(); }
+  document.getElementById('courses')?.scrollIntoView({behavior:'smooth'});
+};
+
+window.toggleLang = function(){
+  lang = lang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  document.querySelectorAll('[data-ar]').forEach(el => el.innerHTML = el.dataset[lang]);
+  renderCourses();
+  syncHeader();
+  if (isAdminRole(currentUser)) refreshDash();
+};
+
+window.renderCourses = function(){
+  const category = $('courseCategory'), search = $('courseSearch');
+  if(category && category.options.length === 1){
+    [...new Set(courses.map(c => c.cat))].forEach(cat => {
+      const o = document.createElement('option'); o.value = cat; o.textContent = cat; category.appendChild(o);
+    });
+  }
+  const q = (search?.value || '').trim().toLowerCase(), selected = category?.value || 'all';
+  const filtered = courses.filter(c => (selected === 'all' || c.cat === selected) && (!q || [c.name,c.ar,c.cat,c.desc,c.ard].join(' ').toLowerCase().includes(q)));
+  $('courseList').innerHTML = filtered.map(c => `
+    <article class="course">
+      <div class="course-art ${catClass(c.cat)}">
+        <svg class="course-art-pattern" viewBox="0 0 240 120" preserveAspectRatio="none"><circle cx="200" cy="20" r="55" fill="#fff"/><circle cx="30" cy="110" r="42" fill="#f5d576"/><path d="M0,90 Q60,50 120,80 T240,60" stroke="#fff" stroke-width="2" fill="none"/></svg>
+        <span class="course-dur-pill">${c.duration}</span>
+        <div class="course-badge-icon">${c.icon}</div>
+      </div>
+      <div class="course-body">
+        <span class="tag">${c.cat}</span>
+        <h3>${lang==='ar'?c.ar:c.name}</h3>
+        <p>${lang==='ar'?c.ard:c.desc}</p>
+        <div class="course-trainer">🏛 ${c.trainer}</div>
+        <div class="course-foot">
+          <span class="price">${c.price} EGP</span>
+          <button class="btn small" onclick="window.bookCourse(${c.id})">${t('احجز الآن','Book now')}</button>
+        </div>
+      </div>
+    </article>`).join('') || `<p class="muted">${t('مفيش كورسات مطابقة.','No matching courses.')}</p>`;
+  if($('courseCount')) $('courseCount').textContent = lang==='ar'?`عرض ${filtered.length} من أصل ${courses.length} كورس`:`Showing ${filtered.length} of ${courses.length} courses`;
+};
+
+function syncHeader(){
+  const pendingSup = requests.filter(r => r.status === 'pending').length;
+  const pendingComp = companyApps.filter(c => c.status === 'pending').length;
+  const totalNotifs = pendingSup + pendingComp;
+
+  if (currentUser){
+    $('userPill').classList.remove('hidden');
+    const roleLabel = currentUser.role === 'super_admin' ? t('المشرف الرئيسي','Super Admin') :
+      (currentUser.role === 'admin' && currentUser.status === 'approved' ? t('مشرف معتمد','Approved Admin') :
+      (currentUser.role === 'pending_admin' ? t('بانتظار الموافقة','Pending Approval') : t('طالب','Student')));
+    $('userPill').textContent = `${currentUser.name || currentUser.email} · ${roleLabel}`;
+    $('studentBtn').classList.add('hidden');
+    $('supervisorBtn').classList.add('hidden');
+    $('logoutHeaderBtn').classList.remove('hidden');
+    if (isAdminRole(currentUser)){
+      $('dashBtn').classList.remove('hidden');
+      $('notifBadge').textContent = totalNotifs;
+      $('sideSupBadge').textContent = pendingSup;
+      $('sideCompBadge').textContent = pendingComp;
+      $('notifBadge').classList.toggle('hidden', totalNotifs === 0);
+      $('sideSupBadge').classList.toggle('hidden', pendingSup === 0);
+      $('sideCompBadge').classList.toggle('hidden', pendingComp === 0);
+    } else {
+      $('dashBtn').classList.add('hidden');
+    }
+  } else {
+    $('userPill').classList.add('hidden');
+    $('studentBtn').classList.remove('hidden');
+    $('supervisorBtn').classList.remove('hidden');
+    $('logoutHeaderBtn').classList.add('hidden');
+    $('dashBtn').classList.add('hidden');
+  }
+}
+
+window.openStudentRegister = function(){
+  showModal(`
+    <h2>${t('إنشاء حساب جديد (للطلاب)','Create Student Account')}</h2>
+    <p class="muted">${t('سجّل حسابك كطالب لتصفح الكورسات وحجز قاعات التدريب بسهولة.','Create a student account to browse and book courses.')}</p>
+    <div class="formgrid">
+      <div class="field"><label>${t('الاسم بالكامل','Full name')}</label><input id="sname" placeholder="أحمد محمد"></div>
+      <div class="field"><label>${t('البريد الإلكتروني','Email')}</label><input id="semail" type="email" placeholder="student@gmail.com"></div>
+      <div class="field"><label>${t('رقم الهاتف','Phone number')}</label><input id="sphone" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>${t('كلمة المرور','Password')}</label><input id="spass" type="password"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn light" onclick="closeModal()">${t('إلغاء','Cancel')}</button>
+      <button class="btn gold" onclick="window.submitStudentRegister()">${t('إنشاء حساب طالب','Create Student Account')}</button>
+    </div>
+  `);
+};
+
+window.submitStudentRegister = async function(){
+  const name = ($('sname')?.value || '').trim();
+  const email = ($('semail')?.value || '').trim().toLowerCase();
+  const phone = ($('sphone')?.value || '').trim();
+  const pass = $('spass')?.value || '';
+  if (!name || !email || !pass){ toastMsg(t('أكمل الاسم والبريد وكلمة المرور','Complete name, email and password')); return; }
+  const uid = 'stu_' + Date.now();
+  const u = { uid, name, email, phone, role: 'student', status: 'approved', createdAt: new Date().toISOString() };
+  if (USE_FIREBASE) await setDoc(doc(db, 'users', uid), u);
+  else { users.push(u); localStorage.setItem('hh_users', JSON.stringify(users)); }
+  currentUser = u; closeModal(); syncHeader();
+  toastMsg(t('تم إنشاء حساب الطالب بنجاح!','Student account created!'));
+};
+
+window.openSupervisorAuth = function(){
+  showModal(`
+    <h2>${t('إنشاء حساب / دخول كمشرف (بجيميل)','Supervisor Sign Up / Login (Gmail)')}</h2>
+    <p class="muted">${t('أول حساب جيميل يسجل هنا يصبح المشرف الرئيسي تلقائيًا. أي زميل يسجل كمشرف بعدك يُرسل طلبًا لك لتقبله أو ترفضه.','The first Gmail account becomes Super Admin. Subsequent colleagues send a request for approval.')}</p>
+    <div class="field"><label>${t('حساب جيميل (مطلوب للتجربة المحلية بدون Firebase)','Gmail address (local demo without Firebase)')}</label><input id="demoGmail" type="email" placeholder="name@gmail.com"></div>
+    <div class="field"><label>${t('الاسم','Full name')}</label><input id="demoName" placeholder="Mina Ibrahim"></div>
+    <div class="modal-actions">
+      <button class="btn light" onclick="closeModal()">${t('إلغاء','Cancel')}</button>
+      <button class="btn gold" onclick="window.continueSupervisorWithGoogle()">${t('متابعة عبر Google','Continue with Google')}</button>
+    </div>
+  `);
+};
+
+window.continueSupervisorWithGoogle = async function(){
+  if (USE_FIREBASE){
+    try {
+      const res = await signInWithPopup(auth, provider);
+      await registerFirstOrPendingFirebase(res.user);
+      closeModal();
+    } catch (e) { toastMsg(e.message || 'تعذر تسجيل الدخول بجيميل'); }
+    return;
+  }
+  const email = ($('demoGmail')?.value || '').trim().toLowerCase();
+  if (!email || !email.endsWith('@gmail.com')) { toastMsg(t('أدخل بريد Gmail صحيح','Enter a valid Gmail address')); return; }
+  const name = ($('demoName')?.value || '').trim() || email.split('@')[0];
+  let existing = users.find(u => u.email === email);
+  if (!existing){
+    const hasSuperAdmin = users.some(u => u.role === 'super_admin');
+    if (!hasSuperAdmin){
+      existing = { uid: 'u_'+Date.now(), email, name, role: 'super_admin', status: 'approved' };
+      users.push(existing);
+      toastMsg(t('مبروك! أنت أول مسجل بجيميل وأصبحت المشرف الرئيسي.','You are the first Gmail user and now Super Admin.'));
+    } else {
+      existing = { uid: 'u_'+Date.now(), email, name, role: 'pending_admin', status: 'pending' };
+      users.push(existing);
+      if (!requests.some(r => r.email === email && r.status === 'pending')){
+        requests.unshift({ id: 'req_'+Date.now(), uid: existing.uid, email, name, status: 'pending', createdAt: new Date().toISOString() });
+      }
+      toastMsg(t('تم إرسال طلبك كمشرف للمشرف الرئيسي للموافقة.','Supervisor request sent to Super Admin.'));
+    }
+    localStorage.setItem('hh_users', JSON.stringify(users));
+    localStorage.setItem('hh_sup_requests', JSON.stringify(requests));
+  }
+  currentUser = existing; closeModal(); syncHeader();
+  if (isAdminRole(currentUser)) showDashboard();
+};
+
+async function registerFirstOrPendingFirebase(gUser){
+  const metaRef = doc(db, 'platform_meta', 'config');
+  const userRef = doc(db, 'users', gUser.uid);
+  await runTransaction(db, async (tx) => {
+    const metaSnap = await tx.get(metaRef);
+    const userSnap = await tx.get(userRef);
+    if (userSnap.exists()) return;
+    if (!metaSnap.exists() || !metaSnap.data().superAdminUid){
+      tx.set(metaRef, { superAdminUid: gUser.uid, superAdminEmail: gUser.email, createdAt: serverTimestamp() }, { merge: true });
+      tx.set(userRef, { uid: gUser.uid, email: gUser.email, name: gUser.displayName || gUser.email, role: 'super_admin', status: 'approved', createdAt: serverTimestamp() });
+    } else {
+      tx.set(userRef, { uid: gUser.uid, email: gUser.email, name: gUser.displayName || gUser.email, role: 'pending_admin', status: 'pending', createdAt: serverTimestamp() });
+      tx.set(doc(db, 'supervisor_requests', gUser.uid), { uid: gUser.uid, email: gUser.email, name: gUser.displayName || gUser.email, status: 'pending', createdAt: serverTimestamp() });
+    }
+  });
+  const snap = await getDoc(userRef);
+  currentUser = snap.data(); syncHeader();
+  if (isAdminRole(currentUser)) showDashboard();
+  else toastMsg(t('طلبك كمشرف قيد انتظار موافقة المشرف الرئيسي.','Your supervisor request is pending approval.'));
+}
+
+window.openCompanyRegister = function(){
+  showModal(`
+    <h2>${t('إنشاء حساب أكاديمية أو شركة تدريب','Register Academy or Training Company')}</h2>
+    <p class="muted">${t('لو حابب تتعاقد معانا لتقديم كورساتك في قاعاتنا، سجّل بياناتك وهيوصلنا إشعار فوري لمراجعة الطلب والتواصل معاك.','Submit your organization details to offer courses in our halls. Admins will be notified immediately.')}</p>
+    <div class="formgrid">
+      <div class="field"><label>${t('اسم الشركة / الأكاديمية','Company / Academy name')}</label><input id="cname"></div>
+      <div class="field"><label>${t('اسم مسؤول التواصل','Contact person')}</label><input id="ccontact"></div>
+      <div class="field"><label>Email</label><input id="cemail" type="email"></div>
+      <div class="field"><label>${t('رقم الهاتف','Phone number')}</label><input id="cphone"></div>
+      <div class="field"><label>${t('مجال الكورسات','Course category')}</label><select id="ccat"><option>ICDL & Computer Skills</option><option>Languages</option><option>Programming & IT</option><option>Accounting & Business</option><option>Soft Skills</option><option>Design & Marketing</option><option>Other</option></select></div>
+      <div class="field"><label>${t('الكورسات المقترحة','Proposed courses')}</label><input id="cprograms" placeholder="English, ICDL, Python..."></div>
+      <div class="field"><label>${t('الأيام المتاحة','Available days')}</label><input id="cdays" placeholder="Sunday, Tuesday..."></div>
+      <div class="field"><label>${t('المواعيد المتاحة','Time slots')}</label><input id="ctimes" placeholder="3 PM - 6 PM"></div>
+      <div class="field wide"><label>${t('ملاحظات إضافية','Additional notes')}</label><textarea id="cnotes" rows="2"></textarea></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn light" onclick="closeModal()">${t('إلغاء','Cancel')}</button>
+      <button class="btn gold" onclick="window.submitCompany()">${t('إرسال طلب التعاقد','Submit Partnership Request')}</button>
+    </div>
+  `);
+};
+
+window.submitCompany = async function(){
+  const name = ($('cname')?.value || '').trim();
+  const contact = ($('ccontact')?.value || '').trim();
+  const email = ($('cemail')?.value || '').trim();
+  const phone = ($('cphone')?.value || '').trim();
+  const category = $('ccat')?.value || '';
+  const programs = ($('cprograms')?.value || '').trim();
+  const days = ($('cdays')?.value || '').trim();
+  const times = ($('ctimes')?.value || '').trim();
+  const notes = ($('cnotes')?.value || '').trim();
+  if (!name || !email || !programs){ toastMsg(t('أكمل اسم المؤسسة والبريد والكورسات المقترحة','Complete organization, email and courses')); return; }
+  const app = { id: 'comp_' + Date.now(), name, contact, email, phone, category, programs, days, times, notes, status: 'pending', createdAt: new Date().toISOString() };
+  if (USE_FIREBASE) await setDoc(doc(db, 'company_applications', app.id), app);
+  else { companyApps.unshift(app); localStorage.setItem('hh_company_apps', JSON.stringify(companyApps)); }
+  closeModal(); syncHeader();
+  if (isAdminRole(currentUser)) refreshDash();
+  toastMsg(t('تم إرسال طلب التعاقد! وصل إشعار للإدارة للمراجعة.','Partnership request sent! Admins notified.'));
+};
+
+window.decideCompanyApp = async function(compId, decision){
+  if (!isAdminRole(currentUser)) return;
+  const newStatus = decision === 'approve' ? 'approved' : 'rejected';
+  if (USE_FIREBASE) await updateDoc(doc(db, 'company_applications', compId), { status: newStatus });
+  else { const c = companyApps.find(x => x.id === compId); if (c) c.status = newStatus; localStorage.setItem('hh_company_apps', JSON.stringify(companyApps)); }
+  syncHeader(); refreshDash();
+  toastMsg(decision === 'approve' ? t('تم قبول طلب الشركة.','Company approved.') : t('تم رفض طلب الشركة.','Company rejected.'));
+};
+
+window.decideSupervisorRequest = async function(reqId, decision){
+  if (!currentUser || currentUser.role !== 'super_admin'){ toastMsg(t('المشرف الرئيسي فقط يمكنه قبول أو رفض المشرفين.','Only Super Admin can decide.')); return; }
+  if (USE_FIREBASE){
+    const reqRef = doc(db, 'supervisor_requests', reqId);
+    const reqSnap = await getDoc(reqRef);
+    if (!reqSnap.exists()) return;
+    const { uid } = reqSnap.data();
+    await updateDoc(reqRef, { status: decision === 'approve' ? 'approved' : 'rejected' });
+    await updateDoc(doc(db, 'users', uid), { role: decision === 'approve' ? 'admin' : 'student', status: decision === 'approve' ? 'approved' : 'rejected' });
+  } else {
+    const r = requests.find(x => x.id === reqId);
+    if (!r) return;
+    r.status = decision === 'approve' ? 'approved' : 'rejected';
+    const u = users.find(x => x.uid === r.uid);
+    if (u){ u.role = decision === 'approve' ? 'admin' : 'student'; u.status = decision === 'approve' ? 'approved' : 'rejected'; }
+    localStorage.setItem('hh_sup_requests', JSON.stringify(requests));
+    localStorage.setItem('hh_users', JSON.stringify(users));
+  }
+  toastMsg(decision === 'approve' ? t('تم قبول المشرف الجديد.','Supervisor approved.') : t('تم رفض طلب الإشراف.','Supervisor rejected.'));
+  syncHeader(); refreshDash();
+};
+
+function subscribeFirebase(){
+  if (!USE_FIREBASE) return;
+  onAuthStateChanged(auth, async (gUser) => {
+    if (!gUser){ currentUser = null; syncHeader(); backToSite(); return; }
+    const snap = await getDoc(doc(db, 'users', gUser.uid));
+    if (snap.exists()){ currentUser = snap.data(); syncHeader(); if (isAdminRole(currentUser)) showDashboard(); }
+  });
+  onSnapshot(collection(db, 'supervisor_requests'), (snap) => { requests = snap.docs.map(d => ({ id: d.id, ...d.data() })); syncHeader(); if (isAdminRole(currentUser)) refreshDash(); });
+  onSnapshot(collection(db, 'company_applications'), (snap) => { companyApps = snap.docs.map(d => ({ id: d.id, ...d.data() })); syncHeader(); if (isAdminRole(currentUser)) refreshDash(); });
+  onSnapshot(collection(db, 'users'), (snap) => { users = snap.docs.map(d => d.data()); if (isAdminRole(currentUser)) refreshDash(); });
+  onSnapshot(collection(db, 'bookings'), (snap) => { bookings = snap.docs.map(d => d.data()); if (isAdminRole(currentUser)) refreshDash(); });
+}
+
+window.showDashboard = function(){
+  if (!isAdminRole(currentUser)){ toastMsg(t('لوحة الإدارة متاحة للمشرفين المعتمدين فقط.','Admin panel is for approved admins only.')); return; }
+  $('public').style.display='none'; $('dashboard').style.display='block'; refreshDash();
+};
+window.backToSite = function(){ $('dashboard').style.display='none'; $('public').style.display='block'; };
+window.logout = async function(){ if (USE_FIREBASE) await signOut(auth); currentUser = null; syncHeader(); backToSite(); };
+window.showTab = function(id,btn){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+};
+
+window.bookCourse = function(id){
+  const c = courses.find(x => x.id === id);
+  showModal(`<h2>${t('احجز الكورس','Book this course')}</h2><p><b>${lang==='ar'?c.ar:c.name}</b> · ${c.price} EGP</p><div class="formgrid"><div class="field"><label>${t('اسمك','Your name')}</label><input id="bname" value="${currentUser?.name||''}"></div><div class="field"><label>Email</label><input id="bemail" value="${currentUser?.email||''}"></div><div class="field"><label>${t('القاعة','Hall')}</label><select id="bhall"><option>Hall A</option><option>Hall B</option><option>Lab C</option></select></div><div class="field"><label>${t('التاريخ','Date')}</label><input id="bdate" type="date"></div></div><div class="modal-actions"><button class="btn light" onclick="closeModal()">${t('إلغاء','Cancel')}</button><button class="btn gold" onclick="window.submitBooking(${id})">${t('تأكيد الحجز','Confirm')}</button></div>`);
+};
+
+window.submitBooking = async function(id){
+  const c = courses.find(x => x.id === id);
+  const b = { id: Date.now(), course: lang==='ar'?c.ar:c.name, student: $('bname').value, email: $('bemail').value, hall: $('bhall').value, date: $('bdate').value, price: c.price, status: 'pending' };
+  if (!b.student || !b.email || !b.date){ toastMsg(t('أكمل البيانات','Complete all fields')); return; }
+  if (USE_FIREBASE) await setDoc(doc(db, 'bookings', String(b.id)), b);
+  else { bookings.unshift(b); localStorage.setItem('hh_bookings', JSON.stringify(bookings)); }
+  closeModal(); toastMsg(t('تم إرسال طلب الحجز.','Booking request submitted.'));
+  if (isAdminRole(currentUser)) refreshDash();
+};
+
+window.confirmBooking = async function(id){
+  if (USE_FIREBASE) await updateDoc(doc(db, 'bookings', String(id)), { status: 'confirmed' });
+  else { const b = bookings.find(x => x.id === id); if (b) b.status = 'confirmed'; localStorage.setItem('hh_bookings', JSON.stringify(bookings)); }
+  refreshDash();
+};
+
+function refreshDash(){
+  if (!isAdminRole(currentUser)) return;
+  $('adminRoleInfo').textContent = `${t('المسجل حاليًا','Signed in as')}: ${currentUser.email} (${currentUser.role})`;
+  $('statBookings').textContent = bookings.length;
+  $('statRequests').textContent = requests.filter(r => r.status === 'pending').length;
+  $('statCompanies').textContent = companyApps.filter(c => c.status === 'pending').length;
+  $('statUsers').textContent = users.length;
+
+  const bTable = rows => `<table class="table"><tr><th>${t('الطالب','Student')}</th><th>${t('الكورس','Course')}</th><th>${t('القاعة','Hall')}</th><th>${t('التاريخ','Date')}</th><th>${t('الحالة','Status')}</th><th>${t('إجراء','Action')}</th></tr>${rows.map(b => `<tr><td>${b.student}<br><small>${b.email}</small></td><td>${b.course}</td><td>${b.hall}</td><td>${b.date||'-'}</td><td><span class="status ${b.status==='confirmed'?'ok':''}">${b.status}</span></td><td><button class="btn small" onclick="window.confirmBooking(${b.id})">${t('تأكيد','Confirm')}</button></td></tr>`).join('')}</table>`;
+  $('recentBookings').innerHTML = bookings.length ? bTable(bookings.slice(0,5)) : `<p class="muted">${t('لا توجد حجوزات بعد.','No bookings yet.')}</p>`;
+  $('allBookings').innerHTML = bookings.length ? bTable(bookings) : `<p class="muted">${t('لا توجد حجوزات.','No bookings.')}</p>`;
+  $('adminCourses').innerHTML = '<table class="table"><tr><th>Course</th><th>Category</th><th>Price</th></tr>' + courses.map(c=>`<tr><td>${c.name}</td><td>${c.cat}</td><td>${c.price} EGP</td></tr>`).join('') + '</table>';
+
+  const canDecideSup = currentUser.role === 'super_admin';
+  $('supervisorRequestsTable').innerHTML = requests.length ? `<table class="table"><tr><th>${t('الاسم','Name')}</th><th>Gmail</th><th>${t('الحالة','Status')}</th><th>${t('القرار','Action')}</th></tr>${requests.map(r => `<tr><td>${r.name||'-'}</td><td>${r.email}</td><td><span class="status ${r.status==='approved'?'ok':(r.status==='rejected'?'no':'')}">${r.status}</span></td><td>${r.status==='pending' && canDecideSup ? `<button class="btn small ok" onclick="window.decideSupervisorRequest('${r.id}','approve')">${t('قبول','Approve')}</button> <button class="btn small no" onclick="window.decideSupervisorRequest('${r.id}','reject')">${t('رفض','Reject')}</button>` : '<span class="muted">-</span>'}</td></tr>`).join('')}</table>` : `<p class="muted">${t('لا توجد طلبات إشراف معلقة.','No pending supervisor requests.')}</p>`;
+
+  $('usersTable').innerHTML = `<table class="table"><tr><th>${t('الاسم','Name')}</th><th>Email</th><th>${t('الدور','Role')}</th><th>${t('الحالة','Status')}</th></tr>${users.map(u => `<tr><td>${u.name||'-'}</td><td>${u.email}</td><td>${u.role}</td><td>${u.status}</td></tr>`).join('')}</table>`;
+
+  $('companiesTable').innerHTML = companyApps.length ? `<table class="table"><tr><th>${t('الشركة / الأكاديمية','Organization')}</th><th>${t('التواصل','Contact')}</th><th>${t('الكورسات والمواعيد','Courses & Times')}</th><th>${t('الحالة','Status')}</th><th>${t('القرار','Action')}</th></tr>${companyApps.map(c => `<tr><td><b>${c.name}</b><br><small>${c.category||''}</small></td><td>${c.contact||'-'}<br><small>${c.email}<br>${c.phone||''}</small></td><td>${c.programs}<br><small>${c.days||''} · ${c.times||''}</small></td><td><span class="status ${c.status==='approved'?'ok':(c.status==='rejected'?'no':'')}">${c.status}</span></td><td>${c.status==='pending' ? `<button class="btn small ok" onclick="window.decideCompanyApp('${c.id}','approve')">${t('قبول','Approve')}</button> <button class="btn small no" onclick="window.decideCompanyApp('${c.id}','reject')">${t('رفض','Reject')}</button>` : '<span class="muted">-</span>'}</td></tr>`).join('')}</table>` : `<p class="muted">${t('لا توجد طلبات تعاقد من شركات أو أكاديميات بعد.','No company partnership requests yet.')}</p>`;
+}
+
+renderCourses();
+syncHeader();
+subscribeFirebase();
+</script>
+</body>
+</html>
